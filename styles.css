@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Culinary Collective — holding site
+   Self-hosted Outfit Variable webfont, four approved brand colours only:
+     White  #FFFFFF   (dominant background)
+     Blue   #AFE6ED   (banner accent, footer)
+     Yellow #EDE3AF   (What We Do field)
+     Green  #AFEDB9   (Concepts field)
+     Black  #000000   (typography, rules, logo)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Outfit-Variable';
+  src: url('fonts/Outfit-Variable.woff2') format('woff2'),
+       url('fonts/Outfit-Variable.woff') format('woff');
+  font-weight: 100 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --cc-blue: #AFE6ED;
+  --cc-yellow: #EDE3AF;
+  --cc-green: #AFEDB9;
+  --cc-black: #000000;
+  --cc-white: #FFFFFF;
+
+  /* one shared section rhythm so vertical white space is equal section-to-section */
+  --cc-section-pad-y: clamp(60px, 8vw, 120px);
+  --cc-section-pad-x: clamp(24px, 6vw, 96px);
+  --cc-maxw: 1440px;
+  --cc-banner-h: clamp(38px, 4vw, 42px);
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit-Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: var(--cc-black);
+  background: var(--cc-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+a { color: inherit; }
+
+.cc-root {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  background: var(--cc-white);
+  overflow-x: hidden;
+}
+
+/* ============ STATUS BANNER ============ */
+.cc-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--cc-banner-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cc-blue);
+  color: var(--cc-black);
+  animation: ccBannerIn .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+.cc-banner__text {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: min(13px, 2.45vw);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  padding: 0 14px;
+}
+/* spacer keeps content below the fixed banner */
+.cc-banner-spacer { height: var(--cc-banner-h); }
+
+@keyframes ccBannerIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ============ SHARED SECTION ============ */
+.cc-section {
+  padding: var(--cc-section-pad-y) var(--cc-section-pad-x);
+}
+.cc-section--yellow { background: var(--cc-yellow); }
+.cc-section--green  { background: var(--cc-green); }
+.cc-inner { max-width: var(--cc-maxw); margin: 0 auto; }
+
+.cc-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(20px, 2.5vw, 30px);
+}
+.cc-label__mark { width: 10px; height: 10px; background: var(--cc-black); display: block; }
+.cc-label__text {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+}
+
+/* ============ HERO ============ */
+.cc-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--cc-section-pad-y) var(--cc-section-pad-x);
+  max-width: var(--cc-maxw);
+  margin: 0 auto;
+}
+.cc-wordmark {
+  display: block;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  color: var(--cc-black);
+}
+.cc-hero__logo { margin-bottom: clamp(18px, 2.6vw, 34px); }
+.cc-hero__logo .cc-wordmark { font-size: clamp(23px, 2.7vw, 35px); }
+
+.cc-hero__headline {
+  margin: 0;
+  font-weight: 650;
+  font-size: clamp(34px, 5.4vw, 78px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.cc-hero__support {
+  margin: clamp(24px, 3vw, 38px) 0 0;
+  font-weight: 450;
+  font-size: clamp(16px, 1.7vw, 23px);
+  line-height: 1.45;
+  max-width: 48ch;
+  color: rgba(0, 0, 0, 0.74);
+}
+
+/* ============ WHAT WE DO ============ */
+.cc-intro {
+  margin: 0 0 clamp(40px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.cc-wwd__intro { font-size: clamp(22px, 3vw, 40px); max-width: 24ch; }
+
+.cc-services { border-bottom: 1px solid var(--cc-black); }
+.cc-srow {
+  display: grid;
+  grid-template-columns: 72px minmax(180px, 0.95fr) minmax(260px, 1.35fr);
+  column-gap: clamp(20px, 3vw, 56px);
+  align-items: start;
+  border-top: 1px solid var(--cc-black);
+  padding: clamp(28px, 3.5vw, 44px) 0;
+  transition: background-color .35s ease;
+}
+.cc-srow:nth-child(1):hover { background-color: var(--cc-blue); }
+.cc-srow:nth-child(2):hover { background-color: var(--cc-yellow); }
+.cc-srow:nth-child(3):hover { background-color: var(--cc-green); }
+.cc-srow:nth-child(4):hover { background-color: var(--cc-blue); }
+.cc-srow:nth-child(5):hover { background-color: var(--cc-yellow); }
+
+.cc-srow__num { display: flex; align-items: center; gap: 10px; }
+.cc-srow__num .cc-mark { width: 8px; height: 8px; background: var(--cc-black); display: block; }
+.cc-srow-num { font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; }
+
+.cc-srow__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.cc-srow__desc {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.78);
+  max-width: 46ch;
+}
+
+/* ============ SOME OF OUR CONCEPTS ============ */
+.cc-concepts__intro { font-size: clamp(20px, 2.6vw, 34px); max-width: 26ch; }
+
+.cc-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.cc-concept {
+  background: var(--cc-white);
+  border: 1px solid var(--cc-black);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 2.2vw, 32px);
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.cc-concept:hover { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16); }
+.cc-concept:focus-visible { outline: 2px solid var(--cc-black); outline-offset: 3px; }
+.cc-concept img {
+  /* normalise every logo to the same height so none reads larger than another */
+  height: 62%;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+/* ============ FOOTER ============ */
+.cc-footer {
+  background: var(--cc-blue);
+  padding: var(--cc-section-pad-y) var(--cc-section-pad-x) clamp(40px, 5vw, 64px);
+}
+.cc-footgrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.cc-footer__logo { padding-top: 4px; }
+.cc-footer__logo .cc-wordmark { font-size: clamp(24px, 2.8vw, 36px); line-height: 0.96; }
+
+.cc-footer__body { max-width: 760px; }
+.cc-footer__lead {
+  margin: 0 0 clamp(32px, 4vw, 52px);
+  font-weight: 500;
+  font-size: clamp(19px, 2.2vw, 30px);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+.cc-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--cc-black);
+}
+.cc-col__label {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.cc-link {
+  display: inline-block;
+  font-weight: 500;
+  font-size: clamp(15px, 1.4vw, 18px);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cc-black);
+  padding-bottom: 1px;
+  transition: opacity .2s ease;
+}
+.cc-link:hover { opacity: 0.6; }
+.cc-link:focus-visible { outline: 2px solid var(--cc-black); outline-offset: 3px; }
+.cc-address {
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.5;
+}
+
+.cc-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: clamp(20px, 2vw, 28px);
+  border-top: 1px solid var(--cc-black);
+  font-size: 13px;
+  font-weight: 400;
+}
+.cc-footer__legal { display: flex; gap: 24px; }
+.cc-legal-link {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color .2s ease;
+}
+.cc-legal-link:hover { border-bottom-color: var(--cc-black); }
+.cc-legal-link:focus-visible { outline: 2px solid var(--cc-black); outline-offset: 3px; }
+
+/* ============ MOTION: scroll-driven reveal (progressive enhancement) ============
+   Content is fully visible by default; the reveal only applies where supported
+   and when the visitor has not requested reduced motion. Nothing can stay hidden. */
+@keyframes ccReveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: ccReveal .8s cubic-bezier(.2, .7, .2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 26%;
+    }
+  }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 800px) {
+  .cc-srow {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    padding: 26px 0;
+  }
+  .cc-srow-num { font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .cc-footgrid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
